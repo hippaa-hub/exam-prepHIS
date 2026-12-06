@@ -243,7 +243,7 @@ export function Home({
           {tasks.length > 0 && <span className="count-chip">{doneCount} of {tasks.length} done</span>}
         </div>
         <h2 id="today-h">{plan.label}</h2>
-        {restDay && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
+        {(restDay || plan.phase === 'exam-day') && pack.review && <ReviewCards review={pack.review} packId={pack.id} />}
         {plan.catchUp.length > 0 && (
           <ul className="chip-list">
             {plan.topics.map((t) => (
@@ -479,8 +479,8 @@ function ReviewCards({ review, packId }: { review: NonNullable<Pack['review']>; 
     <div className="review-list">
       <h3>{review.title}</h3>
       <p className="muted small">{review.intro}</p>
-      <div className="review-score" role="img" aria-label={`Guide questions: ${knownCount} of ${total} known`}>
-        <div className="review-score-top"><strong>Guide questions</strong><span>{knownCount} of {total} known</span></div>
+      <div className="review-score" role="img" aria-label={`Question cards: ${knownCount} of ${total} known`}>
+        <div className="review-score-top"><strong>Question cards</strong><span>{knownCount} of {total} known</span></div>
         <div className="review-bar"><div style={{ width: `${Math.round((knownCount / total) * 100)}%` }} /></div>
         <p className="muted small">This score is only for these cards. It is not part of your ring.</p>
       </div>
@@ -493,7 +493,7 @@ function ReviewCards({ review, packId }: { review: NonNullable<Pack['review']>; 
                 <strong>{r.q}</strong>
                 {open.has(i)
                   ? <span className="review-answer">{r.a}</span>
-                  : <span className="review-hint">Say your answer, then tap to see the guide's answer</span>}
+                  : <span className="review-hint">Say your answer, then tap to see the answer</span>}
               </button>
               {open.has(i) && (
                 <div className="review-marks">
